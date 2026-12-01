@@ -89,3 +89,34 @@ INSERT INTO UsuarioRecompensa (id_usuario, id_recompensa, data_desbloqueio, visu
 (3, 3, '2026-11-19 09:00:00', TRUE),
 (4, 4, '2026-11-19 19:30:00', FALSE),
 (5, 5, '2026-11-20 11:20:00', TRUE);
+
+-- =========================================================================
+-- Cenário 5 — Auditoria e Atualização Cadastral/Operacional (8 UPDATEs)
+-- Após investigação prévia no script-dql.sql, foram ajustadas as durações 
+-- reais das estratégias, o status de conta inativa, o nível de suporte e 
+-- registros emocionais auditados.
+-- =========================================================================
+
+-- Ajustando a duração real das estratégias (4 registros)
+UPDATE Estrategia SET duracao_minutos = 3 WHERE id_estrategia = 1;
+UPDATE Estrategia SET duracao_minutos = 15 WHERE id_estrategia = 2;
+UPDATE Estrategia SET duracao_minutos = 10 WHERE id_estrategia = 3;
+UPDATE Estrategia SET duracao_minutos = 2 WHERE id_estrategia = 4;
+
+-- Atualizando status de conta inativa e nível de suporte (2 registros)
+UPDATE Usuario SET ativo = FALSE WHERE id_usuario = 4;
+UPDATE Usuario SET nivel_suporte = 3 WHERE id_usuario = 3;
+
+-- Corrigindo registros emocionais auditados (2 registros)
+UPDATE RegistroHumor SET nivel_humor = 3, motivo_gatilho = 'Mudança brusca na grade de horários da faculdade sem aviso prévio.' WHERE id_registro = 2;
+UPDATE RegistroHumor SET nivel_humor = 8 WHERE id_registro = 4;
+
+-- =========================================================================
+-- Cenário 6 — Expurgo de Registros Inválidos (3 DELETEs)
+-- Remoção segura de registros de teste e vínculos duplicados/errôneos 
+-- previamente auditados na Etapa 2.
+-- =========================================================================
+
+DELETE FROM RegistroHumor WHERE id_registro = 6;
+DELETE FROM UsuarioEstrategia WHERE id_usuario = 4 AND id_estrategia = 4;
+DELETE FROM UsuarioRecompensa WHERE id_usuario = 2 AND id_recompensa = 1;
